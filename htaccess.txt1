@@ -1,0 +1,30 @@
+##### Joomla! core SEF Section -- BEGIN
+#RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_URI} !^/index\.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule .* index.php [L]
+##### Joomla! core SEF Section -- END
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+
+
+## Enable Rewrite Engine
+RewriteEngine On
+
+## Uncomment and replace 'yourdomain.com' if you have a specific domain, otherwise leave as is
+# RewriteCond %{HTTP_HOST} ^yourdomain\.com$ [NC]
+# RewriteRule (.*) https://donate.pratham.org/$1 [R=301,L]
+
+## Begin - Joomla! core SEF Section.
+#RewriteCond %{REQUEST_URI} ^/index\.php
+#RewriteRule (.*) /$1 [R=301,L]
+
+## Rewrite all other URLs to Joomla's index.php file
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteRule .* index.php [L]
